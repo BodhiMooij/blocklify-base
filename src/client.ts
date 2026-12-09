@@ -11,6 +11,7 @@
  */
 
 import { BLOCKLIFY_API_URL } from "./config.js";
+import { BLOCKLIFY_SDK_HEADER } from "./version.js";
 
 export type BlocklifyClientConfig = {
     /** Access token (from Admin → Access tokens). Prefix: blocklify_... */
@@ -68,6 +69,7 @@ function buildHeaders(accessToken: string): HeadersInit {
     return {
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": "application/json",
+        "X-Blocklify-Sdk": BLOCKLIFY_SDK_HEADER,
     };
 }
 
