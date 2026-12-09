@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
+import { BLOCKLIFY_API_URL } from "./config.js";
 import type { BlocklifyBlockProps, BlockMap } from "./types.js";
 
 export type CreateBlockMapOptions = {
     /**
      * Blocklify origin, no trailing slash.
-     * Injected into every block as `assetBaseUrl` so theme components can resolve asset ids.
+     * Defaults to https://www.blocklify.app. Injected as `assetBaseUrl` on every block.
      */
     assetBaseUrl?: string;
     /** Also register `type_block` aliases for each key. Default true. */
@@ -49,7 +50,7 @@ export function createBlockMap(
 ): BlockMap {
     const aliases = options?.aliases !== false;
     const fallback = options?.fallback ?? UnknownBlock;
-    const assetBaseUrl = options?.assetBaseUrl;
+    const assetBaseUrl = options?.assetBaseUrl?.trim() || BLOCKLIFY_API_URL;
 
     const registered: BlockMap = {};
     for (const [type, Component] of Object.entries(blocks)) {

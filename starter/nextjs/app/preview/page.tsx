@@ -2,9 +2,7 @@
 
 import { BlocklifyPreview, createStarterBlockMap } from "@blocklify/base";
 
-const blockMap = createStarterBlockMap({
-    assetBaseUrl: process.env.NEXT_PUBLIC_BLOCKLIFY_API_URL,
-});
+const blockMap = createStarterBlockMap();
 
 export default function PreviewPage() {
     return (

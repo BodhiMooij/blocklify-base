@@ -10,4 +10,4 @@ cp node_modules/@blocklify/base/starter/react/src/pages/PreviewPage.tsx ./src/pa
 cp node_modules/@blocklify/base/starter/react/.env.example ./.env
 ```
 
-Register `http://localhost:5173/preview` under Space → Settings → Live preview URLs.
+Set `VITE_BLOCKLIFY_ACCESS_TOKEN` in `.env`, then register `http://localhost:5173/preview` under Space → Settings → Live preview URLs.

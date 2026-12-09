@@ -2,6 +2,8 @@
 
 Frontend SDK for [Blocklify](https://www.blocklify.app): Content API client, live preview, field helpers, and starter blocks.
 
+The API origin is built in (`https://www.blocklify.app`). Themes only need an access token.
+
 ## Install
 
 ```bash
@@ -10,6 +12,13 @@ bun add @blocklify/base
 ```
 
 Peer dependencies: `react` and `react-dom` (≥18).
+
+## Setup
+
+```bash
+# .env.local
+BLOCKLIFY_ACCESS_TOKEN=blocklify_…
+```
 
 ## New Next.js site
 
@@ -21,15 +30,7 @@ cp -R node_modules/@blocklify/base/starter/nextjs/app ./app
 cp node_modules/@blocklify/base/starter/nextjs/.env.example ./.env.local
 ```
 
-Fill in `.env.local`:
-
-```bash
-BLOCKLIFY_API_URL=https://localhost:3000
-NEXT_PUBLIC_BLOCKLIFY_API_URL=https://localhost:3000
-BLOCKLIFY_ACCESS_TOKEN=blocklify_…
-```
-
-Run the site and register your `/preview` URL under Space → Settings → Live preview URLs.
+Set `BLOCKLIFY_ACCESS_TOKEN`, then register your `/preview` URL under Space → Settings → Live preview URLs.
 
 ## Your own theme blocks
 
@@ -39,6 +40,7 @@ import {
     BlocklifyPreview,
     asString,
     blocklifyAssetUrl,
+    createBlocklifyClient,
     createBlockMap,
     resolveLink,
     type BlocklifyBlockProps,
@@ -51,10 +53,11 @@ export function Hero({ block, BlocklifyEditable = {}, assetBaseUrl }: BlocklifyB
     return <section {...BlocklifyEditable}>{/* … */}</section>;
 }
 
-export const blockMap = createBlockMap(
-    { hero: Hero },
-    { assetBaseUrl: process.env.BLOCKLIFY_API_URL }
-);
+export const blockMap = createBlockMap({ hero: Hero });
+
+const client = createBlocklifyClient({
+    accessToken: process.env.BLOCKLIFY_ACCESS_TOKEN!,
+});
 ```
 
 Use `blockMap` with `BlocklifyPreview` on `/preview`, and `BlocklifyEntryView` for the public page.
@@ -62,5 +65,5 @@ Use `blockMap` with `BlocklifyPreview` on `/preview`, and `BlocklifyEntryView` f
 ## Release
 
 1. Bump `version` in `package.json` on `main`.
-2. Tag the release: `git tag v0.1.0 && git push origin main --tags`.
+2. Tag the release: `git tag v0.1.1 && git push origin main --tags`.
 3. GitHub Actions `publish.yml` publishes to npm (configure an [npm Trusted Publisher](https://docs.npmjs.com/trusted-publishers/) for this repo + workflow file `publish.yml`).

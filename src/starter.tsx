@@ -1,11 +1,12 @@
 import type { ComponentType } from "react";
+import { BLOCKLIFY_API_URL } from "./config.js";
 import { asString, blocklifyAssetUrl } from "./fields.js";
 import type { BlocklifyBlock, BlocklifyBlockProps, BlockMap } from "./preview.js";
 
 export type StarterBlockMapOptions = {
     /**
      * Blocklify origin, no trailing slash.
-     * Used when an asset field is still an id (`/api/assets/{id}/file` is public).
+     * Defaults to https://www.blocklify.app.
      */
     assetBaseUrl?: string;
 };
@@ -170,7 +171,7 @@ function withAssetBase(
  * Also registers the `*_block` aliases.
  */
 export function createStarterBlockMap(options?: StarterBlockMapOptions): BlockMap {
-    const assetBaseUrl = options?.assetBaseUrl;
+    const assetBaseUrl = options?.assetBaseUrl?.trim() || BLOCKLIFY_API_URL;
     const hero = withAssetBase(HeroBlock, assetBaseUrl);
     const text = TextBlock;
     const image = withAssetBase(ImageBlock, assetBaseUrl);

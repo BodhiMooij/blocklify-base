@@ -4,18 +4,22 @@
  *
  * @example
  * const client = createBlocklifyClient({
- *   baseUrl: process.env.BLOCKLIFY_API_URL!,
  *   accessToken: process.env.BLOCKLIFY_ACCESS_TOKEN!,
  * });
  * const entries = await client.getEntries({ published: true });
  * const home = await client.getEntry("home");
  */
 
+import { BLOCKLIFY_API_URL } from "./config.js";
+
 export type BlocklifyClientConfig = {
-    /** Blocklify app base URL (e.g. https://your-blocklify-app.com, no trailing slash) */
-    baseUrl: string;
     /** Access token (from Admin → Access tokens). Prefix: blocklify_... */
     accessToken: string;
+    /**
+     * Blocklify origin. Defaults to https://www.blocklify.app.
+     * Only override when pointing at a local or staging Blocklify instance.
+     */
+    baseUrl?: string;
 };
 
 export type BlocklifyEntry = {
@@ -72,7 +76,7 @@ function ensureNoTrailingSlash(url: string): string {
 }
 
 export function createBlocklifyClient(config: BlocklifyClientConfig) {
-    const baseUrl = ensureNoTrailingSlash(config.baseUrl);
+    const baseUrl = ensureNoTrailingSlash(config.baseUrl?.trim() || BLOCKLIFY_API_URL);
     const headers = buildHeaders(config.accessToken);
 
     async function request<T>(

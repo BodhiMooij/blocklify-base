@@ -9,6 +9,8 @@
  * } from "@blocklify/base";
  */
 
+export { BLOCKLIFY_API_URL } from "./config.js";
+
 export {
     createBlocklifyClient,
     type BlocklifyClientConfig,

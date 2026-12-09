@@ -1,8 +1,6 @@
 import { BlocklifyPreview, createStarterBlockMap } from "@blocklify/base";
 
-const blockMap = createStarterBlockMap({
-    assetBaseUrl: import.meta.env.VITE_BLOCKLIFY_API_URL,
-});
+const blockMap = createStarterBlockMap();
 
 export function PreviewPage() {
     return (

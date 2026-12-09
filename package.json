@@ -1,6 +1,6 @@
 {
     "name": "@blocklify/base",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Blocklify frontend SDK: Content API client, live preview, and theme helpers.",
     "license": "MIT",
     "type": "module",

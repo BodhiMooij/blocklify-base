@@ -1,3 +1,4 @@
+import { BLOCKLIFY_API_URL } from "./config.js";
 import type { BlocklifyBlock } from "./types.js";
 
 /** Coerce a block field to a string; anything else becomes `""`. */
@@ -67,24 +68,24 @@ function absolutize(url: string, assetBaseUrl?: string): string {
 }
 
 /** URL for an asset field: expanded `{ url }`, an absolute/path string, or a bare asset id. */
-export function blocklifyAssetUrl(value: unknown, assetBaseUrl?: string): string | null {
+export function blocklifyAssetUrl(value: unknown, assetBaseUrl: string = BLOCKLIFY_API_URL): string | null {
+    const origin = assetBaseUrl.trim() || BLOCKLIFY_API_URL;
     if (value == null || value === "") return null;
     if (typeof value === "object") {
         const record = value as { url?: unknown; id?: unknown };
         if (typeof record.url === "string" && record.url !== "") {
-            return absolutize(record.url, assetBaseUrl);
+            return absolutize(record.url, origin);
         }
         if (typeof record.id === "string" && record.id !== "") {
-            return blocklifyAssetUrl(record.id, assetBaseUrl);
+            return blocklifyAssetUrl(record.id, origin);
         }
         return null;
     }
     if (typeof value !== "string") return null;
     if (/^https?:\/\//i.test(value) || value.startsWith("/") || value.startsWith("data:")) {
-        return absolutize(value, assetBaseUrl);
+        return absolutize(value, origin);
     }
-    if (!assetBaseUrl) return null;
-    return `${assetBaseUrl.replace(/\/+$/, "")}/api/assets/${encodeURIComponent(value)}/file`;
+    return `${origin.replace(/\/+$/, "")}/api/assets/${encodeURIComponent(value)}/file`;
 }
 
 /** Alt text from an expanded asset object, otherwise `fallback`. */

@@ -24,7 +24,7 @@ export type BlocklifyBlockProps = {
     renderNestedBlocks?: RenderNestedBlocks;
     /**
      * Blocklify origin for resolving bare asset ids.
-     * Set automatically when you pass `assetBaseUrl` to `createBlockMap` / `createStarterBlockMap`.
+     * Defaults to https://www.blocklify.app via `createBlockMap` / `createStarterBlockMap`.
      */
     assetBaseUrl?: string;
 };

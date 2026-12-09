@@ -4,12 +4,9 @@ import {
     createStarterBlockMap,
 } from "@blocklify/base";
 
-const blockMap = createStarterBlockMap({
-    assetBaseUrl: process.env.BLOCKLIFY_API_URL,
-});
+const blockMap = createStarterBlockMap();
 
 const client = createBlocklifyClient({
-    baseUrl: process.env.BLOCKLIFY_API_URL!,
     accessToken: process.env.BLOCKLIFY_ACCESS_TOKEN!,
 });
 

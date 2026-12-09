@@ -6,12 +6,9 @@ import {
 } from "@blocklify/base";
 import type { BlocklifyBlock } from "@blocklify/base";
 
-const blockMap = createStarterBlockMap({
-    assetBaseUrl: import.meta.env.VITE_BLOCKLIFY_API_URL,
-});
+const blockMap = createStarterBlockMap();
 
 const client = createBlocklifyClient({
-    baseUrl: import.meta.env.VITE_BLOCKLIFY_API_URL,
     accessToken: import.meta.env.VITE_BLOCKLIFY_ACCESS_TOKEN,
 });
 
